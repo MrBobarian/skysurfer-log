@@ -60,7 +60,7 @@ if (mount || archiveGrid) {
   if (mount) mount.append(panel);
   else {
     const cards = archiveGrid.querySelectorAll(":scope > .card");
-    const precedingCard = cards[Math.min(cards.length, 4) - 1];
+    const precedingCard = cards[Math.min(cards.length, 3) - 1];
     if (precedingCard) precedingCard.after(panel);
     else archiveGrid.append(panel);
   }
