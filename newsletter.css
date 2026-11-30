@@ -39,32 +39,19 @@ nav [aria-current="page"] {
   background-color: #fafafa;
 }
 
-.newsletter--compact {
+.archive .grid > .newsletter {
   grid-column: 1 / -1;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
   margin: 0;
-  gap: 12px 20px;
-  padding: 16px;
-  background:
-    radial-gradient(circle at 1px 1px, #98bbff30 1px, transparent 1px) 0 0 / 18px 18px,
-    linear-gradient(105deg, #252956, #1a1a32);
+  gap: 6px;
+  padding: 14px 16px;
 }
 
-.newsletter--compact h2 {
-  color: var(--blue);
-  font: 700 .85rem/1.4 Consolas, monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.archive:has(.card[hidden]) .newsletter--compact {
+.archive:has(.card[hidden]) .newsletter {
   display: none;
 }
 
-@media (max-width: 680px) {
-  .newsletter--compact {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+@media (min-width: 681px) {
+  .archive .newsletter iframe {
+    height: 196px;
   }
 }
