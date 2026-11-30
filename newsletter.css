@@ -24,63 +24,16 @@ nav [aria-current="page"] {
   color: var(--muted);
 }
 
-.newsletter form {
-  display: grid;
-  gap: 6px;
-  max-width: 34rem;
-  margin-top: 6px;
-}
-
-.newsletter-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.newsletter label,
-.newsletter .newsletter-status {
-  font-size: .9rem;
-}
-
-.newsletter input,
-.newsletter button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--blue);
-  border-radius: 0;
-}
-
-.newsletter input {
-  min-width: 0;
-  flex: 1 1 12rem;
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.newsletter button {
-  background: var(--blue);
-  color: var(--bg);
-  font-weight: 700;
-}
-
-.newsletter button:hover:enabled {
-  background: var(--accent);
-}
-
-.newsletter :disabled {
-  opacity: .65;
-  cursor: default;
-}
-
-@media (max-width: 480px) {
-  .newsletter button {
-    width: 100%;
-  }
+.newsletter iframe {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--line);
 }
 
 .newsletter--compact {
   grid-column: 1 / -1;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   margin: 0;
   gap: 12px 20px;
@@ -92,30 +45,8 @@ nav [aria-current="page"] {
   font-size: 1.15rem;
 }
 
-.newsletter--compact form {
-  max-width: none;
-  margin-top: 0;
-}
-
-.newsletter--compact label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .archive:has(.card[hidden]) .newsletter--compact {
   display: none;
-}
-
-.newsletter--compact input {
-  flex-basis: 8rem;
-}
-
-.newsletter--compact button {
-  width: auto;
 }
 
 @media (max-width: 680px) {
