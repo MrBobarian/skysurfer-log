@@ -1,6 +1,5 @@
 """Send one Buttondown email per newly published SkySurfer entry."""
 
-import html
 import json
 import os
 import subprocess
@@ -11,6 +10,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
+from devlog_email_layout import render_email
 
 
 FEED_URL = "https://mrbobarian.github.io/skysurfer-log/feed.xml"
@@ -51,7 +52,9 @@ def wait_for_public_feed(urls):
 
 def send_email(entry, summary, api_key):
     url = entry["url"]
-    body = f'<p>{html.escape(summary)}</p><p><a href="{html.escape(url)}">Read the SkySurfer devlog</a></p>'
+    with urlopen(url, timeout=30) as response:
+        post_html = response.read().decode("utf-8")
+    body = render_email(entry, summary, post_html)
     request = Request(
         BUTTONDOWN_URL,
         data=json.dumps({
