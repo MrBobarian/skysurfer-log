@@ -15,3 +15,7 @@
     try{await navigator.clipboard.writeText(event.currentTarget.dataset.copy);status.textContent='Link copied.';}catch{status.textContent='Copy the address from your browser.';}
   });
 })();
+
+// The journal publisher regenerates the homepage and posts. Load the shared
+// signup from the script those generated pages already include.
+import(new URL("newsletter.js", document.currentScript.src));

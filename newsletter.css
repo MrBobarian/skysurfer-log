@@ -1,0 +1,79 @@
+nav [aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.newsletter {
+  display: grid;
+  margin: 32px 0 20px;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #91acda80;
+  border-left: 3px solid var(--blue);
+  background: linear-gradient(105deg, #252956, #1a1a32);
+}
+
+.newsletter h2 {
+  margin: 0;
+  font: 700 1.5rem Bahnschrift, "Segoe UI", sans-serif;
+}
+
+.newsletter p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.newsletter form {
+  display: grid;
+  gap: 6px;
+  max-width: 34rem;
+  margin-top: 6px;
+}
+
+.newsletter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.newsletter label,
+.newsletter .newsletter-status {
+  font-size: .9rem;
+}
+
+.newsletter input,
+.newsletter button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--blue);
+  border-radius: 0;
+}
+
+.newsletter input {
+  min-width: 0;
+  flex: 1 1 12rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.newsletter button {
+  background: var(--blue);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.newsletter button:hover:enabled {
+  background: var(--accent);
+}
+
+.newsletter :disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .newsletter button {
+    width: 100%;
+  }
+}
