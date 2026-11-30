@@ -1,4 +1,4 @@
-name: Refresh the wider devlog draft
+name: Create the wider devlog draft
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Update the existing Buttondown draft
+      - name: Create a private Buttondown draft
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           PYTHONPATH: .github/scripts
@@ -30,27 +30,27 @@ jobs:
           from email_devlog import ATOM, BUTTONDOWN_URL, feed_entries
           from devlog_email_layout import render_email
 
-          draft_id = "em_1tcsxyf6zq90d8p534zt6yfgjh"
-          endpoint = f"{BUTTONDOWN_URL}/{draft_id}"
-          headers = {"Authorization": "Token " + os.environ["BUTTONDOWN_API_KEY"]}
-          with urlopen(Request(endpoint, headers=headers), timeout=30) as response:
-              draft = json.load(response)
-          if draft["status"] != "draft":
-              raise SystemExit("The preview is no longer a draft. No update was made.")
-
           entries = json.loads(Path("entries.json").read_text())
-          post = next(item for item in entries if item["id"] == "2026-11-22-machinery-still-waiting")
+          entry = next(item for item in entries if item["id"] == "2026-11-22-machinery-still-waiting")
           feed = feed_entries(Path("feed.xml").read_bytes())
-          summary = feed[post["url"]].findtext("atom:summary", namespaces=ATOM)
-          with urlopen(post["url"], timeout=30) as response:
-              body = render_email(post, summary, response.read().decode("utf-8"))
-
-          request = Request(endpoint, method="PATCH", data=json.dumps({"body": body}).encode(),
-                            headers={**headers, "Content-Type": "application/json"})
+          summary = feed[entry["url"]].findtext("atom:summary", namespaces=ATOM)
+          with urlopen(entry["url"], timeout=30) as post:
+              body = render_email(entry, summary, post.read().decode("utf-8"))
+          payload = {
+              "subject": "SkySurfer devlog · Machinery still waiting",
+              "slug": "skysurfer-machinery-still-waiting-wider-preview",
+              "status": "draft",
+              "body": body,
+          }
+          request = Request(BUTTONDOWN_URL, data=json.dumps(payload).encode(), method="POST", headers={
+              "Authorization": "Token " + os.environ["BUTTONDOWN_API_KEY"],
+              "Content-Type": "application/json",
+              "X-Idempotency-Key": "43c1f621-19df-4ae4-8b69-41e1ef9227e2",
+          })
           with urlopen(request, timeout=30) as response:
-              updated = json.load(response)
-          assert updated["id"] == draft_id and updated["status"] == "draft"
-          assert "padding:4px;background-color:#38275f" in updated["body"]
-          assert "padding:18px 10px" in updated["body"]
-          print("The existing Buttondown draft has the narrower side gutters.")
+              result = json.load(response)
+          assert result["status"] == "draft"
+          assert "padding:18px 10px" in result["body"]
+          assert "structures-operations-wip.jpg" in result["body"]
+          print(f'Buttondown draft: {result["id"]}')
           PY
