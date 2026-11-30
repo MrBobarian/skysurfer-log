@@ -14,7 +14,7 @@ const archiveGrid = document.querySelector(".archive .grid");
 if (archiveGrid) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("newsletter.css?v=5", root).href;
+  stylesheet.href = new URL("newsletter.css?v=6", root).href;
   document.head.append(stylesheet);
 
   const panel = document.createElement("section");
