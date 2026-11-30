@@ -1,7 +1,7 @@
 // Set this to the public form endpoint supplied by the newsletter provider.
 const signup = {
-  action: "",
-  fields: {},
+  action: "https://buttondown.com/api/emails/embed-subscribe/skriver",
+  fields: { embed: "1" },
 };
 
 const root = new URL(".", import.meta.url);
