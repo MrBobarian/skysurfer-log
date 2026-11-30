@@ -1,0 +1,24 @@
+name: Send the latest published devlog
+
+on:
+  push:
+    branches: [replay-latest-devlog-email]
+    paths: [.github/workflows/replay-latest-devlog.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Send emails for new published entries
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BEFORE_SHA: af9f70503c6dc6a219c9c545302bfaa4d9eb4022
+        run: python3 .github/scripts/email_devlog.py
