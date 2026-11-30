@@ -77,3 +77,42 @@ nav [aria-current="page"] {
     width: 100%;
   }
 }
+
+.newsletter--compact {
+  align-self: center;
+  justify-self: start;
+  width: min(100%, 28rem);
+  margin: 0;
+  gap: 6px;
+  padding: 16px;
+  background: var(--panel);
+}
+
+.newsletter--compact h2 {
+  font-size: 1.15rem;
+}
+
+.newsletter--compact form {
+  margin-top: 0;
+}
+
+.newsletter--compact label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.archive:has(.card[hidden]) .newsletter--compact {
+  display: none;
+}
+
+.newsletter--compact input {
+  flex-basis: 8rem;
+}
+
+.newsletter--compact button {
+  width: auto;
+}

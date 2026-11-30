@@ -17,23 +17,23 @@ if (feedNav) {
 }
 
 const mount = document.querySelector("[data-newsletter]");
-const archive = document.querySelector(".archive");
-if (mount || archive) {
+const archiveGrid = document.querySelector(".archive .grid");
+if (mount || archiveGrid) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("newsletter.css", root).href;
+  stylesheet.href = new URL("newsletter.css?v=2", root).href;
   document.head.append(stylesheet);
 
   const panel = document.createElement("section");
-  panel.className = "newsletter";
+  panel.className = mount ? "newsletter" : "newsletter newsletter--compact";
   panel.setAttribute("aria-labelledby", "newsletter-title");
   panel.innerHTML = `
     <h2 id="newsletter-title">Devlog by email</h2>
-    <p>One email per new post. Unsubscribe any time.</p>
+    ${mount ? "<p>One email per new post. Unsubscribe any time.</p>" : ""}
     <form method="post" aria-describedby="newsletter-status">
       <label for="newsletter-email">Email address</label>
       <div class="newsletter-controls">
-        <input id="newsletter-email" type="email" name="email" autocomplete="email" required>
+        <input id="newsletter-email" type="email" name="email" autocomplete="email"${mount ? "" : ' placeholder="Email address"'} required>
         <button type="submit">Subscribe</button>
       </div>
     </form>
@@ -51,12 +51,17 @@ if (mount || archive) {
       field.value = value;
       form.append(field);
     }
-    status.textContent = "Confirm your address using the link in your inbox.";
+    status.textContent = mount ? "Confirm your address using the link in your inbox." : "Confirm by email.";
   } else {
     form.querySelectorAll("input, button").forEach(control => { control.disabled = true; });
     status.textContent = "Email signup is not open yet.";
   }
 
   if (mount) mount.append(panel);
-  else archive.before(panel);
+  else {
+    const cards = archiveGrid.querySelectorAll(":scope > .card");
+    const precedingCard = cards[Math.min(cards.length, 4) - 1];
+    if (precedingCard) precedingCard.after(panel);
+    else archiveGrid.append(panel);
+  }
 }
