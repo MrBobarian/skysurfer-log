@@ -106,7 +106,7 @@ def render_media(item):
     if item.image:
         contents.append(
             f'<a href="{escape(item.target)}"><img src="{escape(item.image)}" alt="{escape(item.alt)}" '
-            'width="550" style="display:block;width:100%;height:auto;border:0;"></a>'
+            'width="524" style="display:block;width:100%;height:auto;border:0;"></a>'
         )
     if item.video:
         contents.append(f'<div style="margin-top:10px;">{button("Watch video", item.target)}</div>')
@@ -139,9 +139,11 @@ def render_email(entry, summary, post_html):
     grid = escape(urljoin(url, "../media/newsletter-grid.png"))
     post_date = date.fromisoformat(entry["date"]).strftime("%d %b %Y")
     return f'''<!-- buttondown-editor-mode: plaintext -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#38275f;">
+<tr><td bgcolor="#38275f" style="padding:14px;background-color:#38275f;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#191d3e;color:#ffffff;">
 <tr><td bgcolor="#191d3e">
-<img src="{header}" alt="SkySurfer Transmission Archive. Upload Computer." width="600" style="display:block;width:100%;height:auto;border:0;color:#dfcdfd;font-family:Arial,sans-serif;font-size:24px;">
+<img src="{header}" alt="SkySurfer Transmission Archive. Upload Computer." width="572" style="display:block;width:100%;height:auto;border:0;color:#dfcdfd;font-family:Arial,sans-serif;font-size:24px;">
 </td></tr>
 <tr><td bgcolor="#191d3e" background="{grid}" style="background-color:#191d3e;background-image:url('{grid}');padding:24px;color:#ffffff;font-family:Arial,sans-serif;">
 <p style="margin:0 0 10px;color:#acdfff;font-family:Consolas,monospace;font-size:12px;letter-spacing:1.5px;">DEVLOG / {post_date.upper()}</p>
@@ -149,5 +151,7 @@ def render_email(entry, summary, post_html):
 <p style="margin:0 0 24px;color:#e7ebff;font-size:16px;line-height:1.6;">{escape(summary)}</p>
 {"".join(selected)}
 <p style="margin:0;">{button("Read the full devlog", url)}</p>
+</td></tr>
+</table>
 </td></tr>
 </table>'''
