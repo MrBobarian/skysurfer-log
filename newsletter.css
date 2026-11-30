@@ -79,11 +79,11 @@ nav [aria-current="page"] {
 }
 
 .newsletter--compact {
-  align-self: center;
-  justify-self: start;
-  width: min(100%, 28rem);
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   margin: 0;
-  gap: 6px;
+  gap: 12px 20px;
   padding: 16px;
   background: var(--panel);
 }
@@ -93,6 +93,7 @@ nav [aria-current="page"] {
 }
 
 .newsletter--compact form {
+  max-width: none;
   margin-top: 0;
 }
 
@@ -115,4 +116,11 @@ nav [aria-current="page"] {
 
 .newsletter--compact button {
   width: auto;
+}
+
+@media (max-width: 680px) {
+  .newsletter--compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
 }

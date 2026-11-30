@@ -21,7 +21,7 @@ const archiveGrid = document.querySelector(".archive .grid");
 if (mount || archiveGrid) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("newsletter.css?v=2", root).href;
+  stylesheet.href = new URL("newsletter.css?v=3", root).href;
   document.head.append(stylesheet);
 
   const panel = document.createElement("section");
