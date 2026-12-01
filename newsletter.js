@@ -14,7 +14,7 @@ const archiveGrid = document.querySelector(".archive .grid");
 if (archiveGrid) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("newsletter.css?v=8", root).href;
+  stylesheet.href = new URL("newsletter.css?v=9", root).href;
   document.head.append(stylesheet);
 
   const panel = document.createElement("section");
@@ -24,14 +24,14 @@ if (archiveGrid) {
       <h2 id="newsletter-title">Devlog by email</h2>
       <div class="newsletter-embed">
         <iframe
-          src="https://buttondown.com/skriver?as_embed=true"
+          src="https://buttondown.com/emilskriver?as_embed=true"
           title="Subscribe to the SkySurfer devlog"
           width="100%"
           height="220"
           loading="lazy"
         ></iframe>
       </div>
-      <p><a href="https://buttondown.com/skriver">Open signup in Buttondown</a></p>
+      <p><a href="https://buttondown.com/emilskriver">Open signup in Buttondown</a></p>
   `;
 
   const cards = archiveGrid.querySelectorAll(":scope > .card");

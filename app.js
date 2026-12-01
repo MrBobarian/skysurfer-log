@@ -18,4 +18,4 @@
 
 // The journal publisher regenerates the homepage and posts. Load the shared
 // signup from the script those generated pages already include.
-import(new URL("newsletter.js?v=8", document.currentScript.src));
+import(new URL("newsletter.js?v=9", document.currentScript.src));

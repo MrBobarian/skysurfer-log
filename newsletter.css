@@ -49,9 +49,3 @@ nav [aria-current="page"] {
 .archive:has(.card[hidden]) .newsletter {
   display: none;
 }
-
-@media (min-width: 681px) {
-  .archive .newsletter iframe {
-    height: 196px;
-  }
-}
