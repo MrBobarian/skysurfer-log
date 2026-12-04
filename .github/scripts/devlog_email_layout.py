@@ -96,7 +96,7 @@ class PostMedia(HTMLParser):
 def button(label, url):
     return (
         f'<a href="{escape(url)}" style="display:inline-block;padding:12px 18px;'
-        f'background-color:#acdfff;color:#171c3d;text-decoration:none;font-weight:bold;">'
+        f'background-color:#e8ddff;color:#24193e;text-decoration:none;font-weight:bold;">'
         f'{escape(label)}</a>'
     )
 
@@ -113,7 +113,7 @@ def render_media(item):
     caption = " ".join("".join(item.caption).split())
     if caption:
         contents.append(
-            f'<p style="margin:9px 0 0;color:#ccd4f3;font-size:13px;line-height:1.5;">'
+            f'<p style="margin:9px 0 0;color:#413852;font-size:13px;line-height:1.5;">'
             f'{escape(caption)}</p>'
         )
     return f'<div style="margin:0 0 22px;">{"".join(contents)}</div>'
@@ -136,19 +136,18 @@ def render_email(entry, summary, post_html):
         selected.append(render_media(item))
 
     header = escape(urljoin(url, "../media/newsletter-header.jpg"))
-    grid = escape(urljoin(url, "../media/newsletter-grid.png"))
     post_date = date.fromisoformat(entry["date"]).strftime("%d %b %Y")
     return f'''<!-- buttondown-editor-mode: plaintext -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#38275f;">
 <tr><td bgcolor="#38275f" style="padding:4px;background-color:#38275f;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#191d3e;color:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#ffffff;color:#24193e;">
 <tr><td bgcolor="#191d3e">
 <img src="{header}" alt="SkySurfer Transmission Archive. Upload Computer." width="592" style="display:block;width:100%;height:auto;border:0;color:#dfcdfd;font-family:Arial,sans-serif;font-size:24px;">
 </td></tr>
-<tr><td bgcolor="#191d3e" background="{grid}" style="background-color:#191d3e;background-image:url('{grid}');padding:18px 10px;color:#ffffff;font-family:Arial,sans-serif;">
-<p style="margin:0 0 10px;color:#acdfff;font-family:Consolas,monospace;font-size:12px;letter-spacing:1.5px;">DEVLOG / {post_date.upper()}</p>
-<h2 style="margin:0 0 12px;color:#ffffff;font-size:28px;line-height:1.15;">{escape(entry["title"])}</h2>
-<p style="margin:0 0 24px;color:#e7ebff;font-size:16px;line-height:1.6;">{escape(summary)}</p>
+<tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:18px 10px;color:#24193e;font-family:Arial,sans-serif;">
+<p style="margin:0 0 10px;color:#583580;font-family:Consolas,monospace;font-size:12px;letter-spacing:1.5px;">DEVLOG / {post_date.upper()}</p>
+<h2 style="margin:0 0 12px;color:#24193e;font-size:28px;line-height:1.15;">{escape(entry["title"])}</h2>
+<p style="margin:0 0 24px;color:#2e263c;font-size:16px;line-height:1.6;">{escape(summary)}</p>
 {"".join(selected)}
 <p style="margin:0;">{button("Read the full devlog", url)}</p>
 </td></tr>
