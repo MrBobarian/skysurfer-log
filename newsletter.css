@@ -1,9 +1,3 @@
-nav [aria-current="page"] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .35em;
-}
-
 .newsletter {
   display: grid;
   isolation: isolate;

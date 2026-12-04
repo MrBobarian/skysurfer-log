@@ -34,7 +34,7 @@ input{background:#202c516b;border-radius:0;border-color:#8299ca80}.filters{gap:8
 .about{max-width:1240px}.journey-overview{margin:36px 0 42px}.journey-overview>a{display:block}.journey-overview img{width:100%;height:auto}.journey-overview figcaption{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.journey-overview figcaption a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 
 nav{flex-wrap:wrap;row-gap:12px}
-nav a[aria-current="page"]{color:var(--accent)}
+nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
 .developer{max-width:850px}
 .developer .prose{margin-left:0;background:transparent;border-left:0;padding:0}
 .developer figure{max-width:450px}
