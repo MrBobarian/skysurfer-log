@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-09-narrative-workbench",
+    "url": "https://mrbobarian.github.io/skysurfer-log/posts/2026-12-09-narrative-workbench.html",
+    "title": "Building the Narrative Workbench",
+    "date": "2026-12-09",
+    "approvalHash": "2315407d895053601f495a5c5a9170e86313a4230c7ff826fc36f71220a142c9"
+  },
+  {
     "id": "2026-12-04-swarm-learns-to-flock",
     "url": "https://mrbobarian.github.io/skysurfer-log/posts/2026-12-04-swarm-learns-to-flock.html",
     "title": "Drones like schools of fish",
