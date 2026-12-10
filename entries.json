@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-10-repair-orb-service-vault",
+    "url": "https://mrbobarian.github.io/skysurfer-log/posts/2026-12-10-repair-orb-service-vault.html",
+    "title": "The Utility Orb",
+    "date": "2026-12-10",
+    "approvalHash": "5bef4d3da64ff073232b060f147591983b08540c6a95bdd38b199894d164a90b"
+  },
+  {
     "id": "2026-12-09-operational-tower-repair-test",
     "url": "https://mrbobarian.github.io/skysurfer-log/posts/2026-12-09-operational-tower-repair-test.html",
     "title": "Testing the tower repair loop",
